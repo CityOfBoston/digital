@@ -63,7 +63,7 @@ export default class RegisterMfaPage extends React.Component<Props, State> {
   }
 
   static getInitialProps: GetInitialProps<InitialProps> = async (
-    { query },
+    _ctx,
     { fetchGraphql }: GetInitialPropsDependencies
   ) => {
     // We need to do this up top because if the forgot password succeeds on a
@@ -76,42 +76,31 @@ export default class RegisterMfaPage extends React.Component<Props, State> {
 
     const out: InitialProps = {
       account,
-      // We use the query string for this rather than form state so that people
-      // can click "back" from the email version of the form and get the phone
-      // version of the form.
-      phoneOrEmail: query['email'] === '1' ? 'email' : 'phone',
+      // Email is no longer offered in the UI. Ignore ?email=1 so a bookmarked
+      // link still lands on the phone form.
+      phoneOrEmail: 'phone',
     };
 
     return out;
   };
 
   private formValuesToAddDeviceArgs({
-    phoneOrEmail,
     smsOrVoice,
     phoneNumber,
     email,
   }: FormValues): AddMfaDeviceArgs {
-    let type: VerificationType;
+    const type =
+      smsOrVoice === 'sms' ? VerificationType.SMS : VerificationType.VOICE;
 
-    if (phoneOrEmail === 'email') {
-      type = VerificationType.EMAIL;
-    } else {
-      if (smsOrVoice === 'sms') {
-        type = VerificationType.SMS;
-      } else {
-        type = VerificationType.VOICE;
-      }
+    // We normalize all phone numbers to include a country code to get around
+    // a problem where Ping thinks that the 857 area code, common to Boston
+    // cell phones, is a country code.
+    const phoneNumberMatches = phoneNumber.match(PHONE_REGEXP);
 
-      // We normalize all phone numbers to include a country code to get around
-      // a problem where Ping thinks that the 857 area code, common to Boston
-      // cell phones, is a country code.
-      const phoneNumberMatches = phoneNumber.match(PHONE_REGEXP);
-
-      if (phoneNumberMatches) {
-        phoneNumber = `+${phoneNumberMatches[1] || '1'} (${
-          phoneNumberMatches[2]
-        }) ${phoneNumberMatches[3]}-${phoneNumberMatches[4]}`;
-      }
+    if (phoneNumberMatches) {
+      phoneNumber = `+${phoneNumberMatches[1] || '1'} (${
+        phoneNumberMatches[2]
+      }) ${phoneNumberMatches[3]}-${phoneNumberMatches[4]}`;
     }
 
     return { email, phoneNumber, type };
@@ -231,8 +220,6 @@ export default class RegisterMfaPage extends React.Component<Props, State> {
           <Formik
             ref={this.formikRef as any}
             initialValues={initialValues}
-            // True so Formik response to when phoneOrEmail changes (due to query
-            // parameter changing the prop) in initialValues
             enableReinitialize
             isInitialValid={false}
             validationSchema={registerDeviceSchema}

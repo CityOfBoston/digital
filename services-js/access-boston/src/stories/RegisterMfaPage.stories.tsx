@@ -26,13 +26,6 @@ storiesOf('RegisterMfaPage', module)
       fetchGraphql={null as any}
     />
   ))
-  .add('email', () => (
-    <RegisterMfaPage
-      account={ACCOUNT}
-      phoneOrEmail="email"
-      fetchGraphql={null as any}
-    />
-  ))
   .add('modal open', () => (
     <RegisterMfaPage
       account={ACCOUNT}

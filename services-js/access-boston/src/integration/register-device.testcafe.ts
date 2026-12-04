@@ -33,17 +33,7 @@ test.only('Device registration', async t => {
   const mfaPage = new DeviceRegistrationPageModel();
 
   await t
-    .click(mfaPage.emailLink)
-    .typeText(mfaPage.emailField, 'test@boston.gov')
-    .pressKey('tab')
-    .expect(mfaPage.form.innerText)
-    .contains(
-      'Please use a personal email',
-      'Email address validation appears on blur'
-    );
-
-  await t
-    .typeText(mfaPage.emailField, 'test@example.com', { replace: true })
+    .typeText(mfaPage.phoneNumberField, '617 555-1212')
     .click(mfaPage.submitButton)
     .expect(
       graphqlLogger.contains(requestBodyPredicate('mutation AddMfaDevice'))
@@ -61,9 +51,8 @@ test.only('Device registration', async t => {
     .ok('Resend link makes a second server call');
 
   await t
-    .click(Selector('button').withText('try a different number or email'))
-    .click(mfaPage.phoneLink)
-    .typeText(mfaPage.phoneNumberField, '617 555-1212')
+    .click(Selector('button').withText('try a different number'))
+    .typeText(mfaPage.phoneNumberField, '617 555-1212', { replace: true })
     .click(mfaPage.voiceRadioButton)
     .click(mfaPage.submitButton)
     .expect(mfaPage.modal.innerText)

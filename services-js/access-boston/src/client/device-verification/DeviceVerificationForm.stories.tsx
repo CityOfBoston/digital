@@ -25,19 +25,6 @@ const DEFAULT_PROPS = {
 
 storiesOf('RegisterMfaPage/DeviceVerificationForm', module)
   .add('phone', () => <DeviceVerificationForm {...DEFAULT_PROPS} />)
-  .add('email with error', () => (
-    <DeviceVerificationForm
-      {...DEFAULT_PROPS}
-      values={{
-        ...DEFAULT_VALUES,
-        phoneOrEmail: 'email',
-        email: 'notanemail.com',
-      }}
-      errors={{ email: 'This doesn’t look like an email address.' }}
-      touched={{ email: true }}
-      isValid={false}
-    />
-  ))
   .add('code sending error', () => (
     <DeviceVerificationForm
       {...DEFAULT_PROPS}

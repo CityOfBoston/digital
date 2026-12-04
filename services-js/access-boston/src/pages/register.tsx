@@ -72,9 +72,9 @@ export default class RegisterPage extends React.Component<Props> {
                   </li>
 
                   <li>
-                    We’ll need a mobile phone number or personal email address
-                    to send security codes to. You’ll need a security code when
-                    you use a new computer or forget your password.
+                    We’ll need a mobile phone number to send security codes to.
+                    You’ll need a security code when you use a new computer or
+                    forget your password.
                   </li>
                 </ul>
 

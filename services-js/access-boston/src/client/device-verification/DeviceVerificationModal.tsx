@@ -148,7 +148,7 @@ export default class DeviceVerificationModal extends React.Component<Props> {
           </button>{' '}
           or{' '}
           <button type="button" className="lnk" onClick={resetVerification}>
-            use a different number or email
+            use a different number
           </button>
           .
         </div>
@@ -210,7 +210,7 @@ export default class DeviceVerificationModal extends React.Component<Props> {
           </button>{' '}
           or{' '}
           <button type="button" className="lnk" onClick={resetVerification}>
-            try a different number or email
+            try a different number
           </button>
           .
         </div>

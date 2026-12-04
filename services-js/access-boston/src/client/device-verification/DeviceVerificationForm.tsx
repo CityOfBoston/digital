@@ -3,7 +3,6 @@
 import { jsx, css } from '@emotion/core';
 
 import { FormikProps } from 'formik';
-import Link from 'next/link';
 
 import { SectionHeader, RadioGroup } from '@cityofboston/react-fleet';
 
@@ -29,9 +28,8 @@ interface AdditionalProps {
 }
 
 export interface FormValues {
-  // Even though this value is only changed by the query parameter to the mfa
-  // page, and not through a form field, we keep it in Formik so that it can be
-  // referenced by the validation rules.
+  // Kept for the validation schema. The form no longer offers an email device,
+  // so this stays "phone".
   phoneOrEmail: 'phone' | 'email';
   smsOrVoice: string;
   email: string;
@@ -39,15 +37,15 @@ export interface FormValues {
 }
 
 /**
- * Formik form component to render the UI for adding a phone or email address as
- * an MFA device.
+ * Formik form component to render the UI for adding a phone number as an MFA
+ * device.
  *
  * Factored out of mfa.tsx page so that it’s easier to test all of its states by
  * passing in props.
  */
 export default function DeviceVerificationForm(props: Props) {
   const {
-    values: { phoneOrEmail, smsOrVoice, email, phoneNumber },
+    values: { smsOrVoice, phoneNumber },
     errors,
     touched,
     handleSubmit,
@@ -75,87 +73,54 @@ export default function DeviceVerificationForm(props: Props) {
         </p>
 
         <p className="lh--400 t--s400">
-          Use your cell phone number if you have one. This is the most secure
-          option. If you don’t have a phone, you can use a personal email
-          address instead.
+          Use your cell phone number. This is the most secure option.
         </p>
 
         <hr className="hr hr--sq" aria-hidden />
 
         <form className="m-v500" onSubmit={handleSubmit} css={FIELD_STYLING}>
-          {phoneOrEmail === 'phone' && (
-            <>
-              <TextInput
-                label="Phone Number"
-                type="tel"
-                name="phoneNumber"
-                placeholder="(XXX) XXX-XXXX"
-                onChange={handleChange}
-                onBlur={handleBlur}
-                value={phoneNumber}
-                error={touched.phoneNumber && (errors.phoneNumber as any)}
-                required
-                info={
-                  <>
-                    You should use your cell phone number if you have one.
-                    <br />
-                    Note: normal cell phone charges will apply.
-                  </>
-                }
-                renderInputFunc={renderErrorNextToInput}
-                hideErrorMessage
-              />
+          <TextInput
+            label="Phone Number"
+            type="tel"
+            name="phoneNumber"
+            placeholder="(XXX) XXX-XXXX"
+            onChange={handleChange}
+            onBlur={handleBlur}
+            value={phoneNumber}
+            error={touched.phoneNumber && (errors.phoneNumber as any)}
+            required
+            info={
+              <>
+                You should use your cell phone number if you have one.
+                <br />
+                Note: normal cell phone charges will apply.
+              </>
+            }
+            renderInputFunc={renderErrorNextToInput}
+            hideErrorMessage
+          />
 
-              <RadioGroup
-                groupLabel="How should we send security codes?"
-                name="smsOrVoice"
-                checkedValue={smsOrVoice}
-                handleItemChange={handleChange}
-                handleItemBlur={handleBlur}
-                items={[
-                  {
-                    label: (
-                      <span className="ra-l">
-                        Text message — <i>recommended</i>
-                      </span>
-                    ),
-                    value: 'sms',
-                  },
-                  {
-                    label: 'Phone call',
-                    value: 'voice',
-                  },
-                ]}
-              />
-            </>
-          )}
-
-          {phoneOrEmail === 'email' && (
-            <>
-              <TextInput
-                label="Email address"
-                type="email"
-                name="email"
-                placeholder="you@example.com"
-                error={touched.email && (errors.email as any)}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                value={email}
-                required
-                info="Choose a personal address, not a City of Boston one."
-                renderInputFunc={renderErrorNextToInput}
-                hideErrorMessage
-                className={`txt-email`}
-              />
-
-              <div className="t--subinfo m-v500">
-                Switch to{' '}
-                <Link href="/mfa">
-                  <a>get codes via phone call or text</a>
-                </Link>
-              </div>
-            </>
-          )}
+          <RadioGroup
+            groupLabel="How should we send security codes?"
+            name="smsOrVoice"
+            checkedValue={smsOrVoice}
+            handleItemChange={handleChange}
+            handleItemBlur={handleBlur}
+            items={[
+              {
+                label: (
+                  <span className="ra-l">
+                    Text message — <i>recommended</i>
+                  </span>
+                ),
+                value: 'sms',
+              },
+              {
+                label: 'Phone call',
+                value: 'voice',
+              },
+            ]}
+          />
 
           {serverError && (
             <div className="m-v500 t--intro t--err">{serverError}</div>
@@ -170,16 +135,6 @@ export default function DeviceVerificationForm(props: Props) {
               Next Step
             </button>
           </div>
-
-          {phoneOrEmail === 'phone' && (
-            <div className="t--subinfo m-v500">
-              Don’t have access to a phone?
-              <br />
-              <Link href="/mfa?email=1">
-                <a>Get codes via personal email</a>
-              </Link>
-            </div>
-          )}
         </form>
       </div>
     </>

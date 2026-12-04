@@ -25,18 +25,6 @@ storiesOf('RegisterMfaPage/DeviceVerificationModal', module)
       validateCode={validateCode}
     />
   ))
-  .add('waiting for email code', () => (
-    <DeviceVerificationModal
-      status={VerificationStatus.SENT}
-      type={VerificationType.EMAIL}
-      phoneNumber={null}
-      email="test@boston.gov"
-      resendVerification={resendVerification}
-      resetVerification={resetVerification}
-      validateCode={validateCode}
-      testCode="133789"
-    />
-  ))
   .add('waiting for SMS code', () => (
     <DeviceVerificationModal
       status={VerificationStatus.SENT}

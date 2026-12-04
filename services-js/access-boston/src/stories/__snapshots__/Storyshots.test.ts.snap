@@ -2980,8 +2980,9 @@ exports[`Storyshots Confirm-Identity EnterID 1`] = `
     </div>
   </div>
   <div>
-    <div
+    <form
       className="css-wa7tyq-QuestionComponent"
+      onSubmit={[Function]}
     >
       <div
         className="css-1kdixb6-QuestionComponent"
@@ -3063,6 +3064,7 @@ exports[`Storyshots Confirm-Identity EnterID 1`] = `
                     onChange={[Function]}
                     required={true}
                     type="text"
+                    value=""
                   />
                 </div>
                 <div
@@ -3095,14 +3097,13 @@ exports[`Storyshots Confirm-Identity EnterID 1`] = `
           <button
             className="btn btn--b-sm"
             disabled={true}
-            onClick={[Function]}
-            type="button"
+            type="submit"
           >
             Next Step
           </button>
         </div>
       </div>
-    </div>
+    </form>
   </div>
 </div>
 `;
@@ -3112,8 +3113,9 @@ exports[`Storyshots Confirm-Identity Failure 1`] = `
   aria-live="polite"
   className="b-c"
 >
-  <div
+  <form
     className="css-wa7tyq-QuestionComponent"
+    onSubmit={[Function]}
   >
     <div
       className="css-1kdixb6-QuestionComponent"
@@ -3139,6 +3141,16 @@ exports[`Storyshots Confirm-Identity Failure 1`] = `
           >
             The identity verification process was unsuccessful.
           </p>
+          <div
+            className="css-11ws4ba-AccountStatus"
+          >
+            Status: 
+            <span
+              className="css-4t0a4d-AccountStatus"
+            >
+              Inactive
+            </span>
+          </div>
           <p
             className="css-dyp1sz-SuccessView"
           >
@@ -3176,14 +3188,13 @@ exports[`Storyshots Confirm-Identity Failure 1`] = `
         <button
           className="btn btn--b-sm"
           disabled={false}
-          onClick={[Function]}
-          type="button"
+          type="submit"
         >
-          Restart Verification
+          Return to Start
         </button>
       </div>
     </div>
-  </div>
+  </form>
 </div>
 `;
 
@@ -3192,8 +3203,9 @@ exports[`Storyshots Confirm-Identity Quit 1`] = `
   aria-live="polite"
   className="b-c"
 >
-  <div
+  <form
     className="css-wa7tyq-QuestionComponent"
+    onSubmit={[Function]}
   >
     <div
       className="css-1kdixb6-QuestionComponent"
@@ -3255,14 +3267,13 @@ exports[`Storyshots Confirm-Identity Quit 1`] = `
         <button
           className="btn btn--b-sm"
           disabled={false}
-          onClick={[Function]}
-          type="button"
+          type="submit"
         >
           Go Back
         </button>
       </div>
     </div>
-  </div>
+  </form>
 </div>
 `;
 
@@ -3295,8 +3306,9 @@ exports[`Storyshots Confirm-Identity Review 1`] = `
     </div>
   </div>
   <div>
-    <div
+    <form
       className="css-wa7tyq-QuestionComponent"
+      onSubmit={[Function]}
     >
       <div
         className="css-1kdixb6-QuestionComponent"
@@ -3581,7 +3593,7 @@ exports[`Storyshots Confirm-Identity Review 1`] = `
                         className="txt-f"
                         disabled={true}
                         id="dob-year"
-                        max={2025}
+                        max={2026}
                         maxLength={4}
                         min="1000"
                         name="year"
@@ -3631,14 +3643,13 @@ exports[`Storyshots Confirm-Identity Review 1`] = `
           <button
             className="btn btn--b-sm"
             disabled={false}
-            onClick={[Function]}
-            type="button"
+            type="submit"
           >
             Submit
           </button>
         </div>
       </div>
-    </div>
+    </form>
   </div>
 </div>
 `;
@@ -3672,8 +3683,9 @@ exports[`Storyshots Confirm-Identity Success 1`] = `
     </div>
   </div>
   <div>
-    <div
+    <form
       className="css-wa7tyq-QuestionComponent"
+      onSubmit={[Function]}
     >
       <div
         className="css-1kdixb6-QuestionComponent"
@@ -3699,6 +3711,16 @@ exports[`Storyshots Confirm-Identity Success 1`] = `
             >
               The identity verification process was successful.
             </p>
+            <div
+              className="css-11ws4ba-AccountStatus"
+            >
+              Status: 
+              <span
+                className="css-isletn-AccountStatus"
+              >
+                Active
+              </span>
+            </div>
             <p>
               Please proceed with password reset activities.
             </p>
@@ -3717,14 +3739,13 @@ exports[`Storyshots Confirm-Identity Success 1`] = `
           <button
             className="btn btn--b-sm"
             disabled={false}
-            onClick={[Function]}
-            type="button"
+            type="submit"
           >
-            Go to Homepage
+            Return to Start
           </button>
         </div>
       </div>
-    </div>
+    </form>
   </div>
 </div>
 `;
@@ -3758,8 +3779,9 @@ exports[`Storyshots Confirm-Identity Validate 1`] = `
     </div>
   </div>
   <div>
-    <div
+    <form
       className="css-wa7tyq-QuestionComponent"
+      onSubmit={[Function]}
     >
       <div
         className="css-1kdixb6-QuestionComponent"
@@ -4041,7 +4063,7 @@ exports[`Storyshots Confirm-Identity Validate 1`] = `
                       <input
                         className="txt-f"
                         id="dob-year"
-                        max={2025}
+                        max={2026}
                         maxLength={4}
                         min="1000"
                         name="year"
@@ -4091,14 +4113,13 @@ exports[`Storyshots Confirm-Identity Validate 1`] = `
           <button
             className="btn btn--b-sm"
             disabled={true}
-            onClick={[Function]}
-            type="button"
+            type="submit"
           >
-            Next Step
+            Submit
           </button>
         </div>
       </div>
-    </div>
+    </form>
   </div>
 </div>
 `;
@@ -10616,7 +10637,7 @@ exports[`Storyshots RegisterMfaPage default 1`] = `
       <p
         className="lh--400 t--s400"
       >
-        Use your cell phone number if you have one. This is the most secure option. If you don’t have a phone, you can use a personal email address instead.
+        Use your cell phone number. This is the most secure option.
       </p>
       <hr
         aria-hidden={true}
@@ -10758,264 +10779,6 @@ exports[`Storyshots RegisterMfaPage default 1`] = `
               Phone call
             </span>
           </label>
-        </div>
-        <div
-          className="m-v500 ta-r"
-        >
-          <button
-            className="btn"
-            disabled={true}
-            type="submit"
-          >
-            Next Step
-          </button>
-        </div>
-        <div
-          className="t--subinfo m-v500"
-        >
-          Don’t have access to a phone?
-          <br />
-          <a
-            href="/mfa?email=1"
-            onClick={[Function]}
-            onMouseEnter={[Function]}
-          >
-            Get codes via personal email
-          </a>
-        </div>
-      </form>
-    </div>
-    <form
-      action="/done"
-      method="POST"
-    >
-      <input
-        name="crumb"
-        type="hidden"
-        value=""
-      />
-    </form>
-  </main>
-  <footer
-    className="ft"
-  >
-    <div
-      className="ft-c"
-      style={
-        Object {
-          "paddingTop": 0,
-        }
-      }
-    >
-      <div
-        className="g g--vc p-v200"
-      >
-        <div
-          className="g--8"
-        >
-          <div
-            className="css-juqblx-AccessBostonFooter"
-          >
-            The Access Boston Portal, and the systems, data and other resources that require Access Boston authentication for access are only to be used for legitimate City of Boston purposes. Use may be monitored, and unauthorized access or improper use of the resources may be subject to civil and/or criminal penalties under applicable federal, state and/or local law.
-          </div>
-        </div>
-        <div
-          className="g--4 ta-r"
-        >
-          <a
-            className="css-15v0gc2-AccessBostonFooter"
-            href="https://www.boston.gov/access-boston-portal-help"
-            target="_blank"
-          >
-            Need Help?
-          </a>
-        </div>
-      </div>
-    </div>
-  </footer>
-</div>
-`;
-
-exports[`Storyshots RegisterMfaPage email 1`] = `
-<div
-  className="css-1ewon3a-AppWrapper"
->
-  <header
-    className="p-a200 css-1yqn408"
-  >
-    <h1
-      className="css-1yejkau"
-    >
-      <a
-        href="/"
-        onClick={[Function]}
-        onMouseEnter={[Function]}
-        style={
-          Object {
-            "color": "inherit",
-          }
-        }
-      >
-        Access Boston
-      </a>
-    </h1>
-    <div
-      className="css-n9ftlz"
-    >
-      <span
-        style={
-          Object {
-            "marginRight": "1em",
-          }
-        }
-      >
-        Jyn Doe
-      </span>
-      <form
-        action="/logout"
-        method="POST"
-      >
-        <input
-          name="crumb"
-          type="hidden"
-          value=""
-        />
-        <button
-          className="btn btn--sm btn--100"
-          type="submit"
-        >
-          Logout
-        </button>
-      </form>
-    </div>
-  </header>
-  <main
-    className="mn css-1jubgvi"
-  >
-    <div
-      className="b b-c b-c--hsm"
-    >
-      <div
-        className="sh m-b300 "
-      >
-        <h2
-          className="sh-title"
-          id="sh-1428259210"
-        >
-          Set up security codes
-        </h2>
-      </div>
-      <p
-        className="lh--400 t--s400"
-      >
-        Access Boston will send you a security code when you log in on a new computer, tablet, or phone. You’ll also need a code to reset your password if you forget it.
-      </p>
-      <p
-        className="lh--400 t--s400"
-      >
-        This is called multi-factor authentication. It keeps your account secure even if someone steals your password.
-      </p>
-      <p
-        className="lh--400 t--s400"
-      >
-        Use your cell phone number if you have one. This is the most secure option. If you don’t have a phone, you can use a personal email address instead.
-      </p>
-      <hr
-        aria-hidden={true}
-        className="hr hr--sq"
-      />
-      <form
-        className="m-v500 css-wgwnsn-DeviceVerificationForm"
-        onSubmit={[Function]}
-      >
-        <div
-          className="txt"
-          style={
-            Object {
-              "marginBottom": "0.5rem",
-            }
-          }
-        >
-          <div
-            style={
-              Object {
-                "display": "flex",
-              }
-            }
-          >
-            <label
-              className="txt-l"
-              htmlFor="input-3734019359"
-              style={
-                Object {
-                  "marginTop": 0,
-                }
-              }
-            >
-              Email address
-              <span
-                aria-hidden="true"
-                className="t--req"
-              >
-                 
-                Required
-              </span>
-            </label>
-          </div>
-          <div
-            style={
-              Object {
-                "display": "flex",
-              }
-            }
-          >
-            <div
-              className="g"
-            >
-              <div
-                className="g--6"
-              >
-                <input
-                  className="txt-email txt-f  css-1rqmmmp-TextInput"
-                  id="input-3734019359"
-                  name="email"
-                  onBlur={[Function]}
-                  onChange={[Function]}
-                  placeholder="you@example.com"
-                  required={true}
-                  type="email"
-                  value=""
-                />
-              </div>
-              <div
-                className="g--6 [object Object]"
-              >
-                <div
-                  className="t--info t--err m-v100"
-                >
-                   
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            className="t--subinfo m-t100"
-          >
-            Choose a personal address, not a City of Boston one.
-          </div>
-        </div>
-        <div
-          className="t--subinfo m-v500"
-        >
-          Switch to
-           
-          <a
-            href="/mfa"
-            onClick={[Function]}
-            onMouseEnter={[Function]}
-          >
-            get codes via phone call or text
-          </a>
         </div>
         <div
           className="m-v500 ta-r"
@@ -11163,7 +10926,7 @@ exports[`Storyshots RegisterMfaPage modal open 1`] = `
       <p
         className="lh--400 t--s400"
       >
-        Use your cell phone number if you have one. This is the most secure option. If you don’t have a phone, you can use a personal email address instead.
+        Use your cell phone number. This is the most secure option.
       </p>
       <hr
         aria-hidden={true}
@@ -11317,19 +11080,6 @@ exports[`Storyshots RegisterMfaPage modal open 1`] = `
             Next Step
           </button>
         </div>
-        <div
-          className="t--subinfo m-v500"
-        >
-          Don’t have access to a phone?
-          <br />
-          <a
-            href="/mfa?email=1"
-            onClick={[Function]}
-            onMouseEnter={[Function]}
-          >
-            Get codes via personal email
-          </a>
-        </div>
       </form>
     </div>
     <div
@@ -11443,7 +11193,7 @@ exports[`Storyshots RegisterMfaPage modal open 1`] = `
                 onClick={[Function]}
                 type="button"
               >
-                try a different number or email
+                try a different number
               </button>
               .
             </div>
@@ -11529,7 +11279,7 @@ exports[`Storyshots RegisterMfaPage/DeviceVerificationForm code sending error 1`
   <p
     className="lh--400 t--s400"
   >
-    Use your cell phone number if you have one. This is the most secure option. If you don’t have a phone, you can use a personal email address instead.
+    Use your cell phone number. This is the most secure option.
   </p>
   <hr
     aria-hidden={true}
@@ -11688,160 +11438,6 @@ exports[`Storyshots RegisterMfaPage/DeviceVerificationForm code sending error 1`
         Next Step
       </button>
     </div>
-    <div
-      className="t--subinfo m-v500"
-    >
-      Don’t have access to a phone?
-      <br />
-      <a
-        href="/mfa?email=1"
-        onClick={[Function]}
-        onMouseEnter={[Function]}
-      >
-        Get codes via personal email
-      </a>
-    </div>
-  </form>
-</div>
-`;
-
-exports[`Storyshots RegisterMfaPage/DeviceVerificationForm email with error 1`] = `
-<div
-  className="b b-c b-c--hsm"
->
-  <div
-    className="sh m-b300 "
-  >
-    <h2
-      className="sh-title"
-      id="sh-1428259210"
-    >
-      Set up security codes
-    </h2>
-  </div>
-  <p
-    className="lh--400 t--s400"
-  >
-    Access Boston will send you a security code when you log in on a new computer, tablet, or phone. You’ll also need a code to reset your password if you forget it.
-  </p>
-  <p
-    className="lh--400 t--s400"
-  >
-    This is called multi-factor authentication. It keeps your account secure even if someone steals your password.
-  </p>
-  <p
-    className="lh--400 t--s400"
-  >
-    Use your cell phone number if you have one. This is the most secure option. If you don’t have a phone, you can use a personal email address instead.
-  </p>
-  <hr
-    aria-hidden={true}
-    className="hr hr--sq"
-  />
-  <form
-    className="m-v500 css-wgwnsn-DeviceVerificationForm"
-    onSubmit={[Function]}
-  >
-    <div
-      className="txt"
-      style={
-        Object {
-          "marginBottom": "0.5rem",
-        }
-      }
-    >
-      <div
-        style={
-          Object {
-            "display": "flex",
-          }
-        }
-      >
-        <label
-          className="txt-l"
-          htmlFor="input-3734019359"
-          style={
-            Object {
-              "marginTop": 0,
-            }
-          }
-        >
-          Email address
-          <span
-            aria-hidden="true"
-            className="t--req"
-          >
-             
-            Required
-          </span>
-        </label>
-      </div>
-      <div
-        style={
-          Object {
-            "display": "flex",
-          }
-        }
-      >
-        <div
-          className="g"
-        >
-          <div
-            className="g--6"
-          >
-            <input
-              className="txt-email txt-f txt-f--err css-1rqmmmp-TextInput"
-              id="input-3734019359"
-              name="email"
-              onBlur={[Function]}
-              onChange={[Function]}
-              placeholder="you@example.com"
-              required={true}
-              type="email"
-              value="notanemail.com"
-            />
-          </div>
-          <div
-            className="g--6 [object Object]"
-          >
-            <div
-              className="t--info t--err m-v100"
-            >
-              This doesn’t look like an email address.
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        className="t--subinfo m-t100"
-      >
-        Choose a personal address, not a City of Boston one.
-      </div>
-    </div>
-    <div
-      className="t--subinfo m-v500"
-    >
-      Switch to
-       
-      <a
-        href="/mfa"
-        onClick={[Function]}
-        onMouseEnter={[Function]}
-      >
-        get codes via phone call or text
-      </a>
-    </div>
-    <div
-      className="m-v500 ta-r"
-    >
-      <button
-        className="btn"
-        disabled={true}
-        type="submit"
-      >
-        Next Step
-      </button>
-    </div>
   </form>
 </div>
 `;
@@ -11873,7 +11469,7 @@ exports[`Storyshots RegisterMfaPage/DeviceVerificationForm phone 1`] = `
   <p
     className="lh--400 t--s400"
   >
-    Use your cell phone number if you have one. This is the most secure option. If you don’t have a phone, you can use a personal email address instead.
+    Use your cell phone number. This is the most secure option.
   </p>
   <hr
     aria-hidden={true}
@@ -12027,19 +11623,6 @@ exports[`Storyshots RegisterMfaPage/DeviceVerificationForm phone 1`] = `
         Next Step
       </button>
     </div>
-    <div
-      className="t--subinfo m-v500"
-    >
-      Don’t have access to a phone?
-      <br />
-      <a
-        href="/mfa?email=1"
-        onClick={[Function]}
-        onMouseEnter={[Function]}
-      >
-        Get codes via personal email
-      </a>
-    </div>
   </form>
 </div>
 `;
@@ -12156,7 +11739,7 @@ exports[`Storyshots RegisterMfaPage/DeviceVerificationModal checking the code 1`
             onClick={[Function]}
             type="button"
           >
-            try a different number or email
+            try a different number
           </button>
           .
         </div>
@@ -12277,7 +11860,7 @@ exports[`Storyshots RegisterMfaPage/DeviceVerificationModal incorrect code 1`] =
             onClick={[Function]}
             type="button"
           >
-            try a different number or email
+            try a different number
           </button>
           .
         </div>
@@ -12326,7 +11909,7 @@ exports[`Storyshots RegisterMfaPage/DeviceVerificationModal other error 1`] = `
           onClick={[Function]}
           type="button"
         >
-          use a different number or email
+          use a different number
         </button>
         .
       </div>
@@ -12472,128 +12055,7 @@ exports[`Storyshots RegisterMfaPage/DeviceVerificationModal waiting for SMS code
             onClick={[Function]}
             type="button"
           >
-            try a different number or email
-          </button>
-          .
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`Storyshots RegisterMfaPage/DeviceVerificationModal waiting for email code 1`] = `
-<div
-  className="md"
->
-  <div
-    className="md-c br br-t400 css-qmagno-StatusModal"
-  >
-    <div
-      className="md-b p-a300"
-    >
-      <div
-        className="t--intro"
-      >
-        Check your inbox! We’ve sent an email to 
-        <strong>
-          test@boston.gov
-        </strong>
-        .
-      </div>
-      <form
-        onSubmit={[Function]}
-      >
-        <div
-          className="m-v500"
-        >
-          <div
-            className="txt"
-            style={
-              Object {
-                "marginBottom": "0.5rem",
-              }
-            }
-          >
-            <div
-              style={
-                Object {
-                  "display": "flex",
-                }
-              }
-            >
-              <label
-                className="txt-l"
-                htmlFor="input-3102479774"
-                style={
-                  Object {
-                    "marginTop": 0,
-                  }
-                }
-              >
-                Security code
-              </label>
-            </div>
-            <div
-              style={
-                Object {
-                  "display": "flex",
-                }
-              }
-            >
-              <div
-                className="css-70qvj9"
-              >
-                <input
-                  autoFocus={true}
-                  className="css-15p77ot txt-f  css-1rqmmmp-TextInput"
-                  id="input-3102479774"
-                  maxLength={6}
-                  name="code"
-                  onChange={[Function]}
-                  pattern="[0-9]*"
-                  size={6}
-                  type="text"
-                  value="133789"
-                />
-                <button
-                  className="btn"
-                  disabled={false}
-                  style={
-                    Object {
-                      "marginLeft": "1em",
-                      "whiteSpace": "nowrap",
-                    }
-                  }
-                  type="submit"
-                >
-                  Activate
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          className="t--subinfo ta-c"
-        >
-          Didn’t get it?
-           
-          <button
-            className="lnk"
-            onClick={[Function]}
-            type="button"
-          >
-            Resend the code
-          </button>
-           
-          or
-           
-          <button
-            className="lnk"
-            onClick={[Function]}
-            type="button"
-          >
-            try a different number or email
+            try a different number
           </button>
           .
         </div>
@@ -12715,7 +12177,7 @@ exports[`Storyshots RegisterMfaPage/DeviceVerificationModal waiting for voice co
             onClick={[Function]}
             type="button"
           >
-            try a different number or email
+            try a different number
           </button>
           .
         </div>
@@ -12817,7 +12279,7 @@ exports[`Storyshots RegisterPage default 1`] = `
               Passwords need to be a bit longer and a bit stronger. But you only have to change them once a year!
             </li>
             <li>
-              We’ll need a mobile phone number or personal email address to send security codes to. You’ll need a security code when you use a new computer or forget your password.
+              We’ll need a mobile phone number to send security codes to. You’ll need a security code when you use a new computer or forget your password.
             </li>
           </ul>
           <p
@@ -13015,7 +12477,7 @@ exports[`Storyshots RegisterPage password already ok 1`] = `
               Passwords need to be a bit longer and a bit stronger. But you only have to change them once a year!
             </li>
             <li>
-              We’ll need a mobile phone number or personal email address to send security codes to. You’ll need a security code when you use a new computer or forget your password.
+              We’ll need a mobile phone number to send security codes to. You’ll need a security code when you use a new computer or forget your password.
             </li>
           </ul>
           <p
